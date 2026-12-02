@@ -12,7 +12,7 @@
  }
  function setMeta(selector,value){var node=document.head.querySelector(selector);if(node)node.content=value;}
  function highlight(url,key){
-  document.querySelectorAll('.nav a').forEach(function(a){var dest=new URL(a.href);var active=routeKey(dest)===key && (key!=='index.html'||dest.hash===(url.hash==='#important'?'#important':''));if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelectorAll('.nav a').forEach(function(a){var dest=new URL(a.href);var active=routeKey(dest)===key && (key!=='index.html'||dest.hash===((url.hash==='#important'||url.hash==='#support')?url.hash:''));if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  }
  function scrollToDestination(url,restore){
   if(typeof restore==='number'){window.scrollTo(0,restore);return;}

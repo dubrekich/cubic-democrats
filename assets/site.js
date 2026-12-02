@@ -4,10 +4,7 @@ window.initKpdRegions = function(){ const input=document.getElementById('region-
  const normalize=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
  function filterRegions(){const q=normalize(input.value);let count=0;items.forEach(item=>{const show=normalize(item.textContent).includes(q);item.hidden=!show;if(show)count++;});document.getElementById('region-count').textContent=`Показано: ${count} из ${items.length}`;document.getElementById('no-regions').hidden=count!==0;}
  input.addEventListener('input',filterRegions);document.getElementById('clear-search').addEventListener('click',()=>{input.value='';filterRegions();input.focus();});
- // Вставьте действительную ссылку на Яндекс Форму, когда она будет предоставлена.
- const branchFormUrl = '';
- const formButton=document.getElementById('branch-form');
- if(branchFormUrl){formButton.disabled=false;document.getElementById('branch-form-note').hidden=true;formButton.addEventListener('click',()=>window.open(branchFormUrl,'_blank','noopener,noreferrer'));}
+
 };
 window.initKpdRegions();
 

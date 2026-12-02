@@ -225,3 +225,15 @@
  .nav > .mobile-tabs > .bottom-tab{display:flex!important;grid-column:auto;visibility:visible;min-width:0;overflow-wrap:normal}
  .nav > .mobile-menu{display:block;grid-column:4;grid-row:1;min-width:0}
 }
+
+/* Equal-width support links */
+.support-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px;align-items:stretch}
+.support-box .support-actions .retrobutton{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:54px;margin:0;padding:10px 4px;color:#fff;font:600 clamp(13px,3.8vw,19px)/1.2 Arial,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;text-align:center;white-space:normal;overflow-wrap:anywhere;border-width:3px;border-style:outset}
+.support-box .support-donationalerts{background:linear-gradient(#ec9b35,#ad4c00);border-color:#ffce83;text-shadow:1px 1px #713700}
+.support-box .support-actions .retrobutton:hover{filter:brightness(1.08)}
+
+/* Forms and footer */
+#view-forms .form-card{background:#f0ffda;border:3px ridge #9ac66c;padding:14px;margin:12px 0;color:#20401b}#view-forms .form-card h2{font:bold 20px/1.3 Arial,sans-serif;text-transform:none;margin:0 0 12px;color:#285a27}#view-forms .form-card p{margin:12px 0 7px}#view-forms .form-card .retrobutton,.region-request #branch-form{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:48px;max-width:100%;white-space:normal}#view-forms .form-telegram{background:linear-gradient(#39b9ed,#176d9c);border-color:#82d8fa;color:#fff;text-shadow:1px 1px #13476a}.footer-contact{margin-top:5px;overflow-wrap:anywhere}.footer-year{margin-top:5px;font-weight:bold}@media(max-width:760px){#view-forms .form-card .retrobutton,.region-request #branch-form{width:100%;font-size:15px;text-transform:none}#view-forms .form-card h2{font-size:18px}}
+
+/* Plain text links on the forms page */
+#view-forms .form-text-link{display:inline;color:#245b1e;font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}#view-forms .form-text-link:hover{color:#143c14;text-decoration-thickness:2px}
