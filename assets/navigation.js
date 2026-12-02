@@ -16,8 +16,8 @@
  }
  function scrollToDestination(url,restore){
   if(typeof restore==='number'){window.scrollTo(0,restore);return;}
-  if(url.hash){var target=document.getElementById(decodeURIComponent(url.hash.slice(1)));if(target){target.scrollIntoView({block:'start',behavior:'instant'});return;}}
-  window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(url.hash){var target=document.getElementById(decodeURIComponent(url.hash.slice(1)));if(target){target.scrollIntoView({block:'start',behavior:'auto'});return;}}
+  window.scrollTo({top:0,left:0,behavior:'auto'});
  }
  function render(url,key,restore){
   if(key!==current){
