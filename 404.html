@@ -21,13 +21,11 @@
     .panel { margin-top: 5px; padding: clamp(14px,4vw,30px); border: 3px ridge #a3d96b; background: radial-gradient(ellipse at 40% 0,#f3ffdc,#b2d887); }
     h1 { font-family: Impact,'Arial Black',Arial,sans-serif; font-weight: 1000; font-size: clamp(96px,22vw,180px); line-height: .96; color: #245c29; letter-spacing: -0.035em; text-shadow: 3px 4px #f4ffd8, 6px 7px #78ae48; margin: 0 0 14px; }
     p { margin: 0 0 20px; font-size: clamp(19px,4vw,30px); font-weight: 900; line-height: 1.2; }
-    video, .still { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; border: 4px ridge #8ac34f; background: #193d24; }
-    .still { display: none; }
+     .animation { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; border: 4px ridge #8ac34f; background: #193d24; }
     .home { display: inline-block; margin-top: 18px; padding: 12px 22px; background: linear-gradient(#d8ff9c,#79b83a 65%,#a9e25e); border: 3px outset #b2e477; font-weight: 900; text-decoration: none; color: #20401b; }
     .home:hover,.home:focus-visible { background: #2f7131; color: white; }
     a:focus-visible { outline: 3px dashed #186c36; outline-offset: 3px; }
     @media (max-width: 500px) { body { padding: 8px; } main { border-width: 4px; } }
-    @media (prefers-reduced-motion: reduce) { video { display: none; } .still { display: block; } }
   </style>
 </head>
 <body>
@@ -36,16 +34,12 @@
     <section class="panel" aria-labelledby="error-title">
       <h1 id="error-title">404</h1>
       <p>Кажется, здесь ничего нет...</p>
-      <video width="688" height="384" autoplay muted loop playsinline controls preload="metadata" poster="assets/404-poster.webp" aria-label="Зацикленная анимация страницы 404">
-        <source src="assets/404-animation.mp4" type="video/mp4">
-        <img src="assets/404-poster.webp" width="688" height="384" alt="Кадр из анимации">
-      </video>
-      <img class="still" src="assets/404-poster.webp" width="688" height="384" alt="Кадр из анимации">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/404-poster.webp">
+        <img class="animation" src="assets/404-animation.gif" width="420" height="234" alt="Зацикленная анимация страницы 404">
+      </picture>
       <a class="home" href="./">Вернуться на главную »</a>
     </section>
   </main>
-  <script>
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('video').pause();
-  </script>
 </body>
 </html>
