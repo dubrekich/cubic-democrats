@@ -1,5 +1,5 @@
-(function(){ const input=document.getElementById('region-search');
- if(!input)return;
+window.initKpdRegions = function(){ const input=document.getElementById('region-search');
+ if(!input || input.dataset.bound)return; input.dataset.bound="1";
  const items=Array.from(document.querySelectorAll('.region-item'));
  const normalize=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
  function filterRegions(){const q=normalize(input.value);let count=0;items.forEach(item=>{const show=normalize(item.textContent).includes(q);item.hidden=!show;if(show)count++;});document.getElementById('region-count').textContent=`Показано: ${count} из ${items.length}`;document.getElementById('no-regions').hidden=count!==0;}
@@ -8,7 +8,8 @@
  const branchFormUrl = '';
  const formButton=document.getElementById('branch-form');
  if(branchFormUrl){formButton.disabled=false;document.getElementById('branch-form-note').hidden=true;formButton.addEventListener('click',()=>window.open(branchFormUrl,'_blank','noopener,noreferrer'));}
-})();
+};
+window.initKpdRegions();
 
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');

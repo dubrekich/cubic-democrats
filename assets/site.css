@@ -193,3 +193,16 @@
  .nav .nav-gif{display:none}.mobile-gifs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.page-view .page-title{font-size:clamp(23px,6.8vw,32px);margin:4px 0 14px}.telegraph-reader .page-title{font-size:29px;text-transform:none}#important{scroll-margin-top:70px}html{scroll-padding-top:72px}
 }
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* Mobile header and simplified menu */
+.mobile-menu .menu-label:after{content:none!important}
+.mobile-menu .menu-current{display:none!important}
+@media(max-width:760px){
+ .mast{grid-template-columns:minmax(0,1fr);grid-template-areas:'name' 'logo';gap:9px;padding:14px 10px 12px;align-items:center;justify-items:center}
+ .mast .portrait-photo{display:none!important}
+ .mast .name{grid-area:name;padding:3px 0 0;width:100%;min-width:0}
+ .mast .emblem{grid-area:logo;justify-content:center;justify-self:center;align-self:center;max-width:180px;width:clamp(115px,40vw,180px);margin:0;padding:0;transform:none}
+ .mast .emblem img{width:100%;max-width:none;height:auto;display:block;margin:0 auto}
+ .mobile-menu summary{justify-content:center;text-align:center}
+ .mobile-menu summary::after{content:none!important}
+}
