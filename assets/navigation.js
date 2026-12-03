@@ -23,7 +23,7 @@
  function render(url,key,restore){
   if(key!==current){
    var data=routes[key];content.innerHTML=data.html;current=key;
-   document.title=data.title;setMeta('meta[name="description"]',data.description);setMeta('meta[property="og:title"]',data.title);setMeta('meta[property="og:description"]',data.description);setMeta('meta[property="og:type"]',data.ogType);setMeta('meta[property="og:url"]',data.canonical);
+   document.title=data.title;setMeta('meta[name="description"]',data.description);var socialTitle=key==='/'?"Кубическая Партия Демократов":data.title,socialDescription=key==='/'?"Гражданская инициатива по созданию политической партии майнкрафтеров. Информация о проекте и его деятельности.":data.description;setMeta('meta[property="og:title"]',socialTitle);setMeta('meta[property="og:description"]',socialDescription);setMeta('meta[name="twitter:title"]',socialTitle);setMeta('meta[name="twitter:description"]',socialDescription);setMeta('meta[property="og:type"]',data.ogType);setMeta('meta[property="og:url"]',data.canonical);
    document.querySelector('link[rel="canonical"]').href=data.canonical;
    var ld=document.querySelector('script[type="application/ld+json"]');if(ld)ld.textContent=data.jsonld;
    if(window.initKpdRegions)window.initKpdRegions();
