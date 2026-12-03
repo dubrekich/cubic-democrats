@@ -3,16 +3,17 @@
  'use strict';
  var routes=window.KPD_ROUTES, content=document.getElementById('page-content');
  if(!routes||!content||!window.history||!history.pushState||!window.URL||!Element.prototype.closest)return;
- var root=new URL('.',location.href), current=routeKey(new URL(location.href));
+ var current=routeKey(new URL(location.href));
  if(!current)return;
  function routeKey(url){
-  if(url.origin!==root.origin||url.search||url.pathname.indexOf(root.pathname)!==0)return null;
-  var key=url.pathname.slice(root.pathname.length)||'index.html';
+  if(url.origin!==location.origin)return null;
+  var key=url.pathname.replace(/\/index\.html$/,'/');
+  if(key!=='/' && !key.endsWith('/'))key+='/';
   return Object.prototype.hasOwnProperty.call(routes,key)?key:null;
  }
  function setMeta(selector,value){var node=document.head.querySelector(selector);if(node)node.content=value;}
  function highlight(url,key){
-  document.querySelectorAll('.nav a').forEach(function(a){var dest=new URL(a.href);var active=routeKey(dest)===key && (key!=='index.html'||dest.hash===((url.hash==='#important'||url.hash==='#support')?url.hash:''));if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelectorAll('.nav a').forEach(function(a){var dest=new URL(a.href);var active=routeKey(dest)===key && (key!=='/'||dest.hash===((url.hash==='#important'||url.hash==='#support')?url.hash:''));if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  }
  function scrollToDestination(url,restore){
   if(typeof restore==='number'){window.scrollTo(0,restore);return;}
@@ -32,7 +33,7 @@
   var title=content.querySelector('h1');if(title){title.setAttribute('tabindex','-1');try{title.focus({preventScroll:true});}catch(e){title.focus();}}
   scrollToDestination(url,restore);
  }
- try{history.scrollRestoration='manual';history.replaceState({kpd:true,y:window.scrollY},'',location.href);}catch(e){return;}
+ try{history.scrollRestoration='manual';history.replaceState({kpd:true,y:window.scrollY},'',current+location.search+location.hash);}catch(e){return;}
  var scrollTimer;
  window.addEventListener('scroll',function(){clearTimeout(scrollTimer);scrollTimer=setTimeout(function(){try{history.replaceState({kpd:true,y:window.scrollY},'',location.href);}catch(e){}},120);},{passive:true});
  document.addEventListener('click',function(e){
