@@ -7,8 +7,8 @@
  if(!current)return;
  function routeKey(url){
   if(url.origin!==location.origin)return null;
-  var key=url.pathname.replace(/\/index\.html$/,'/');
-  if(key!=='/' && !key.endsWith('/'))key+='/';
+  var key=url.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'');
+  if(key!=='/')key=key.replace(/\/+$/,'');
   return Object.prototype.hasOwnProperty.call(routes,key)?key:null;
  }
  function setMeta(selector,value){var node=document.head.querySelector(selector);if(node)node.content=value;}
@@ -40,6 +40,7 @@
   if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   var a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self')||a.getAttribute('href').charAt(0)==='#')return;
   var url=new URL(a.href,location.href),key=routeKey(url);if(!key)return;
+  url.pathname=key;
   try{clearTimeout(scrollTimer);history.replaceState({kpd:true,y:window.scrollY},'',location.href);if(url.href!==location.href)history.pushState({kpd:true,y:0},'',url.href);}catch(err){return;}
   e.preventDefault();render(url,key);
  });
