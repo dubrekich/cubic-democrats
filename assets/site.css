@@ -253,3 +253,7 @@
  .middle.new-middle > .nav,.middle.new-middle > .content-stack{align-self:start;margin-top:0;padding-top:0}
  #page-content > .home-video:first-child{margin-top:0!important;min-height:0}
 }
+
+/* Long review: keep the original card and stars, make the text easy to read. */
+.review-card-long blockquote{font-size:clamp(17px,2.2vw,22px);line-height:1.55;text-align:left}
+.review-author{margin:14px 0 0;font:bold 17px/1.3 Arial,Helvetica,sans-serif;color:#285a27;text-align:right;overflow-wrap:anywhere}
